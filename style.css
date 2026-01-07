@@ -321,6 +321,12 @@ nav.scrolled {
     color: var(--text-muted);
 }
 
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+}
+
 /* License Badge */
 .license-badge {
     background: var(--glass);
@@ -334,12 +340,20 @@ nav.scrolled {
     max-width: fit-content;
 }
 
-.badge-text h4 {
-    margin-bottom: 0.2rem;
-}
-
 .badge-text p {
     color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.hero-location {
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
     font-size: 0.9rem;
 }
 
@@ -426,8 +440,16 @@ footer {
 
 /* Responsive */
 @media (max-width: 968px) {
+    .container {
+        padding: 0 1.5rem;
+    }
+
     .hero h1 {
-        font-size: 3rem;
+        font-size: 3.5rem;
+    }
+
+    .contact-grid {
+        gap: 2rem;
     }
 
     .dna-section {
@@ -441,11 +463,100 @@ footer {
 }
 
 @media (max-width: 640px) {
+
+    /* Prevent horizontal scrolling */
+    html,
+    body {
+        width: 100vw;
+        overflow-x: hidden;
+    }
+
+    .hero {
+        padding-top: 100px;
+        height: auto;
+        min-height: 100vh;
+        display: block;
+        padding-bottom: 60px;
+    }
+
+    .hero-content {
+        margin-top: 2rem;
+    }
+
+    .hero-location {
+        margin-bottom: 1rem;
+        font-size: 0.8rem;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+        line-height: 1.1;
+        margin-bottom: 1rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .hero-btns {
+        flex-direction: column;
+        width: 100%;
+        gap: 0.8rem;
+    }
+
+    .hero-btns .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .license-badge {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.5rem;
+        margin-top: 2rem;
+        width: 100%;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .dna-section {
+        padding: 2.5rem 1.5rem;
+        gap: 2rem;
+    }
+
+    .dna-image {
+        width: 100%;
+    }
+
+    .dna-content h2 {
+        font-size: 2.2rem;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+
     .nav-links {
         display: none;
     }
 
     .footer-grid {
         grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
     }
 }
